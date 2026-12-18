@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexApps — Modern Android Uygulamaları</title>
+  <meta name="description" content="NexApps tarafından geliştirilen modern, hızlı ve güvenli Android uygulamalarını doğrudan keşfedin ve indirin." />
+  <meta property="og:title" content="NexApps — Modern Android Uygulamaları" />
+  <meta property="og:description" content="NexApps tarafından geliştirilen resmi Android uygulamalarını güvenle keşfedin ve indirin." />
+  <meta property="og:url" content="https://suleymanunsal706-del.github.io/nexapps/" />
+  <meta property="og:image" content="https://suleymanunsal706-del.github.io/nexapps/assets/screenshots/aura-07-kapak-banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/nexapps-icon.png" alt="NexApps" class="brand-icon" />
+        <span class="brand-wordmark">
+          <span class="nex">Nex</span><span class="apps">Apps</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#one-cikan">Öne Çıkan</a>
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#kurulum">Kurulum</a>
+        <a href="#destek">Destek</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Temayı değiştir"></button>
+        <a href="#uygulamalar" class="btn btn-primary btn-sm">Uygulamaları Gör</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            NexApps Mobil Uygulama Stüdyosu
+          </div>
+          <h1>
+            Günlük hayat için <span class="gradient-text">modern ve hızlı</span> Android uygulamaları.
+          </h1>
+          <p class="hero-desc">
+            Gereksiz karmaşadan uzak, sade tasarımlı ve güvenli mobil uygulamalar geliştiriyoruz. Tüm resmi ve imzalı APK sürümlerimize doğrudan NexApps üzerinden ulaşabilirsiniz.
+          </p>
+          <div class="hero-actions">
+            <a href="#one-cikan" class="btn btn-primary">Öne Çıkanı Keşfet</a>
+            <a href="#uygulamalar" class="btn btn-secondary">Tüm Uygulamalar</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="statAppCount">1 Uygulama</strong>
+              <span>Aktif ve güncel</span>
+            </div>
+            <div class="stat-item">
+              <strong>İmzalı APK</strong>
+              <span>Resmi ve güvenli dağıtım</span>
+            </div>
+            <div class="stat-item">
+              <strong>Ücretsiz</strong>
+              <span>Doğrudan hızlı indirme</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-logo-wrap">
+            <img src="assets/nexapps-logo.png" alt="NexApps Logo" />
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-muted);">
+            Tüm NexApps projeleri tek çatı altında. Yeni sürümler ilk olarak burada yayınlanır.
+          </p>
+          <div class="hero-card-tags">
+            <span class="pill pill-blue">Android</span>
+            <span class="pill pill-cyan">Doğrudan İndirme</span>
+            <span class="pill">Otomatik Güncelleme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="one-cikan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Öne Çıkan Uygulama</h2>
+            <p class="section-subtitle">En güncel yayınımızla hemen tanışın.</p>
+          </div>
+        </div>
+        <div id="featuredContainer"></div>
+      </div>
+    </section>
+
+    <section class="section" id="uygulamalar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tüm Uygulamalar</h2>
+            <p class="section-subtitle">Kategoriye göre filtreleyin veya uygulama adına göre arayın.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" id="filterPills"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Uygulama ara..." />
+          </div>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="kurulum">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">APK Nasıl Kurulur?</h2>
+            <p class="section-subtitle">Resmi NexApps sürümlerini telefonunuza 30 saniyede kurabilirsiniz.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Resmi APK Dosyasını İndirin</h3>
+            <p>İstediğiniz uygulamanın altındaki <strong>APK İndir</strong> butonuna dokunarak imzalı güncel sürümü cihazınıza kaydedin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Kurulum İznini Onaylayın</h3>
+            <p>İndirilen dosyaya dokunun. Android sorarsa tarayıcınız için <strong>"Bu kaynaktan izin ver"</strong> seçeneğini bir kez aktif edin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Yükle'ye Basın ve Kullanın</h3>
+            <p>Yükleme tamamlandığında uygulama ana ekranınızda hazır olur. Yeni sürümler çıktığında uygulama içinden bilgilendirilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="destek">
+      <div class="container">
+        <div class="support-banner">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px;">Destek ve İletişim</h2>
+            <p class="section-subtitle" style="margin-top:0;">
+              Öneri, hata bildirimi, iş birliği veya hesap desteği için bize doğrudan e-posta gönderebilirsiniz.
+            </p>
+          </div>
+          <a id="supportEmailLink" href="mailto:destek@nexapps.app" class="btn btn-primary">
+            destek@nexapps.app
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="footerYear">2026</span> <strong>NexApps</strong>. Tüm hakları saklıdır.</div>
+      <div class="footer-links">
+        <a href="legal.html?doc=privacy">NexApps Gizlilik Politikası</a>
+        <a href="legal.html?doc=terms">Kullanım Koşulları</a>
+        <a href="legal.html?doc=delete">Hesap Silme</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Uygulama Detay Modalı -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modalContent"></div>
+  </div>
+
+  <!-- Tam Ekran Görsel Görüntüleyici (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Önceki görsel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sonraki görsel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="apps-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

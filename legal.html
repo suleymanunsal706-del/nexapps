@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasal Bilgiler — NexApps</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/nexapps-icon.png" alt="NexApps" class="brand-icon" />
+        <span class="brand-wordmark">
+          <span class="nex">Nex</span><span class="apps">Apps</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Temayı değiştir"></button>
+        <a href="index.html" class="btn btn-secondary btn-sm">← Ana Sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container legal-wrap">
+    <div id="legalHeader"></div>
+    <div class="legal-tabs" id="legalTabs"></div>
+    <div id="legalBody"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="footerYear">2026</span> <strong>NexApps</strong></div>
+      <div class="footer-links">
+        <a href="index.html">Tüm Uygulamalar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="apps-data.js"></script>
+  <script>
+    (function () {
+      const data = window.NEXAPPS_DATA;
+      if (!data) return;
+
+      // Theme sync
+      const root = document.documentElement;
+      const saved = localStorage.getItem("nexapps_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem("nexapps_theme", t);
+        const btn = document.getElementById("themeToggle");
+        if (btn) {
+          btn.innerHTML = t === "dark"
+            ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+            : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        }
+      }
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const appParam = params.get("app");
+      let docType = params.get("doc") || "privacy";
+      const matchedApp = appParam ? data.apps.find((a) => a.id === appParam) : null;
+
+      // If ?app= is omitted, show NexApps studio-level legal docs; if ?app=aura is given, show that app's legal docs.
+      const isStudioMode = !matchedApp;
+      const subjectName = isStudioMode ? data.studio.name : matchedApp.name;
+      const legalData = isStudioMode
+        ? (data.studio.legal || (data.apps[0] && data.apps[0].legal) || {})
+        : (matchedApp.legal || {});
+
+      document.getElementById("footerYear").textContent = data.studio.year;
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      const docs = [
+        { id: "privacy", label: "Gizlilik Politikası" },
+        { id: "terms", label: "Kullanım Koşulları" },
+        { id: "delete", label: "Hesap ve Veri Silme" }
+      ];
+
+      function render() {
+        const currentDoc = docs.find((d) => d.id === docType) || docs[0];
+        document.title = isStudioMode
+          ? `${data.studio.name} — ${currentDoc.label}`
+          : `${matchedApp.name} — ${currentDoc.label} | ${data.studio.name}`;
+
+        const subtitleLine = isStudioMode
+          ? `Resmi Yayın Platformu • Destek: <a href="mailto:${esc(data.studio.supportEmail)}" style="color:var(--blue);font-weight:700;">${esc(data.studio.supportEmail)}</a>`
+          : `Paket Adı: ${esc(matchedApp.packageName)} • Destek: <a href="mailto:${esc(data.studio.supportEmail)}" style="color:var(--blue);font-weight:700;">${esc(data.studio.supportEmail)}</a>`;
+
+        document.getElementById("legalHeader").innerHTML = `
+          <div class="app-meta-row">
+            <span class="pill pill-blue">${esc(subjectName)}</span>
+            ${isStudioMode ? "" : `<span class="pill">Geliştirici: ${esc(data.studio.name)}</span>`}
+            <span class="pill">Son Güncelleme: ${esc(legalData.lastUpdated || data.studio.year)}</span>
+          </div>
+          <h1 class="section-title" style="font-size:1.85rem;margin-top:6px;">${esc(subjectName)} — ${esc(currentDoc.label)}</h1>
+          <p class="section-subtitle">${subtitleLine}</p>
+        `;
+
+        document.getElementById("legalTabs").innerHTML = docs
+          .map(
+            (d) =>
+              `<button class="filter-pill ${d.id === docType ? "active" : ""}" data-doc="${d.id}">${d.label}</button>`
+          )
+          .join("");
+
+        document.querySelectorAll("#legalTabs button").forEach((b) => {
+          b.addEventListener("click", () => {
+            docType = b.getAttribute("data-doc");
+            try {
+              const u = new URL(window.location.href);
+              if (matchedApp) {
+                u.searchParams.set("app", matchedApp.id);
+              } else {
+                u.searchParams.delete("app");
+              }
+              u.searchParams.set("doc", docType);
+              window.history.replaceState({}, "", u.toString());
+            } catch (_) {}
+            render();
+          });
+        });
+
+        const bodyEl = document.getElementById("legalBody");
+        if (docType === "privacy") {
+          bodyEl.innerHTML = (legalData.privacySections || [])
+            .map(
+              (s) => `
+            <section class="legal-card">
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.body)}</p>
+            </section>
+          `
+            )
+            .join("");
+        } else if (docType === "terms") {
+          bodyEl.innerHTML = (legalData.termsSections || [])
+            .map(
+              (s) => `
+            <section class="legal-card">
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.body)}</p>
+            </section>
+          `
+            )
+            .join("");
+        } else {
+          const del = legalData.accountDeletion || {};
+          bodyEl.innerHTML = `
+            <section class="legal-card">
+              <h3>Hesap ve Veri Silme İşlemi</h3>
+              <p>${esc(del.intro)}</p>
+              <ol>
+                ${(del.steps || []).map((st) => `<li>${esc(st)}</li>`).join("")}
+              </ol>
+            </section>
+            <section class="legal-card">
+              <h3>E-posta ile Silme Talebi</h3>
+              <p>${esc(del.note)}</p>
+              <p style="margin-top:10px;">
+                <a class="btn btn-primary btn-sm" href="mailto:${esc(data.studio.supportEmail)}?subject=${encodeURIComponent(subjectName + ' Hesap Silme Talebi')}">Destek E-postası Gönder</a>
+              </p>
+            </section>
+          `;
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
