@@ -2,7 +2,8 @@
   const data = window.NEXAPPS_DATA;
   if (!data) return;
 
-  const { studio, apps } = data;
+  const { studio } = data;
+  let apps = Array.isArray(data.apps) ? data.apps.slice() : [];
   let activeCategory = "Tümü";
   let searchQuery = "";
 
@@ -50,6 +51,55 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function mapDbRowToApp(row) {
+    return {
+      id: row.id,
+      name: row.name,
+      shortTagline: row.short_tagline || "",
+      category: row.category || "Uygulama",
+      featured: Boolean(row.featured),
+      badge: row.badge || "",
+      version: row.version || "1.0.0",
+      buildNumber: row.build_number || 1,
+      size: row.size || "",
+      minAndroid: row.min_android || "Android 7.0+",
+      packageName: row.package_name || "",
+      updatedAt: row.updated_at_text || "",
+      iconUrl: row.icon_url || "",
+      bannerUrl: row.banner_url || "",
+      accentGradient: row.accent_gradient || "linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%)",
+      downloadUrl: row.download_url || "",
+      stores: row.stores && typeof row.stores === "object" ? row.stores : {},
+      summary: row.summary || "",
+      description: row.description || "",
+      features: Array.isArray(row.features) ? row.features : [],
+      changelog: Array.isArray(row.changelog) ? row.changelog : [],
+      screenshots: Array.isArray(row.screenshots) ? row.screenshots : [],
+      legal: row.legal && typeof row.legal === "object" ? row.legal : {}
+    };
+  }
+
+  async function loadAppsFromSupabase() {
+    const cfg = window.NEXAPPS_SUPABASE;
+    if (!cfg || !cfg.url || !cfg.anonKey || cfg.url.includes("PROJE_ID") || !window.supabase) {
+      return null;
+    }
+    try {
+      const sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+      const { data: rows, error } = await sb
+        .from("nexapps_apps")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error || !rows || rows.length === 0) return null;
+      return rows.map(mapDbRowToApp);
+    } catch (_) {
+      return null;
+    }
   }
 
   function normalizeScreenshots(app) {
@@ -163,10 +213,7 @@
     }, { passive: true });
   }
 
-  // Fill studio static fields
-  const appCountEl = document.getElementById("statAppCount");
-  if (appCountEl) appCountEl.textContent = `${apps.length} Uygulama`;
-
+  // Static studio fields
   const supportEmailLink = document.getElementById("supportEmailLink");
   if (supportEmailLink) {
     supportEmailLink.href = `mailto:${studio.supportEmail}?subject=NexApps%20Destek`;
@@ -176,10 +223,16 @@
   const footerYear = document.getElementById("footerYear");
   if (footerYear) footerYear.textContent = studio.year;
 
-  // Featured App with Banner + Interactive 6-Slide Gallery
+  // Featured Section
   const featuredContainer = document.getElementById("featuredContainer");
-  const featuredApp = apps.find((a) => a.featured) || apps[0];
-  if (featuredContainer && featuredApp) {
+  function renderFeatured() {
+    const featuredApp = apps.find((a) => a.featured) || apps[0];
+    if (!featuredContainer) return;
+    if (!featuredApp) {
+      featuredContainer.innerHTML = "";
+      return;
+    }
+
     const fShots = normalizeScreenshots(featuredApp);
     const fGalleryAll = buildMediaGalleryList(featuredApp);
     const hasBanner = Boolean(featuredApp.bannerUrl);
@@ -267,10 +320,11 @@
 
   // Filter Pills
   const filterContainer = document.getElementById("filterPills");
-  const categories = ["Tümü", ...Array.from(new Set(apps.map((a) => a.category)))];
-
   function renderFilters() {
     if (!filterContainer) return;
+    const categories = ["Tümü", ...Array.from(new Set(apps.map((a) => a.category).filter(Boolean)))];
+    if (!categories.includes(activeCategory)) activeCategory = "Tümü";
+
     filterContainer.innerHTML = categories
       .map(
         (cat) =>
@@ -573,13 +627,30 @@
     if (e.key === "Escape") closeAppModal();
   });
 
-  // Init page
-  renderFilters();
-  renderAppsGrid();
-
-  const params = new URLSearchParams(window.location.search);
-  const requestedApp = params.get("app");
-  if (requestedApp) {
-    openAppModal(requestedApp);
+  function renderAll() {
+    const appCountEl = document.getElementById("statAppCount");
+    if (appCountEl) appCountEl.textContent = `${apps.length} Uygulama`;
+    renderFeatured();
+    renderFilters();
+    renderAppsGrid();
   }
+
+  // Önce yedek veriyi anında çiz, ardından Supabase verisi varsa güncelle
+  async function init() {
+    renderAll();
+
+    const remoteApps = await loadAppsFromSupabase();
+    if (remoteApps && remoteApps.length > 0) {
+      apps = remoteApps;
+      renderAll();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedApp = params.get("app");
+    if (requestedApp) {
+      openAppModal(requestedApp);
+    }
+  }
+
+  init();
 })();

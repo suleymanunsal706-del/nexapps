@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NexApps Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap { max-width: 1120px; margin: 28px auto 60px; padding: 0 20px; }
+    .login-card {
+      max-width: 420px; margin: 72px auto; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 32px; box-shadow: var(--shadow-md);
+    }
+    .admin-grid { display: grid; grid-template-columns: 330px 1fr; gap: 22px; align-items: start; }
+    .panel-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.83rem; font-weight: 700; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 13px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { min-height: 88px; resize: vertical; }
+    .inline-upload { display: flex; gap: 8px; align-items: center; }
+    .inline-upload input[type="text"] { flex: 1; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 18px; margin: 6px 0 16px; }
+    .check-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .app-list-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border: 1px solid var(--border); border-radius: 13px;
+      margin-bottom: 10px; background: var(--bg); cursor: pointer; transition: border-color .15s;
+    }
+    .app-list-item:hover, .app-list-item.active { border-color: var(--blue); }
+    .app-list-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-list-thumb {
+      width: 40px; height: 40px; border-radius: 10px; overflow: hidden;
+      background: var(--brand-gradient); color: #fff; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .app-list-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .app-list-name { font-weight: 800; font-size: 0.93rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-list-meta { font-size: 0.76rem; color: var(--text-muted); }
+    .shot-edit-row {
+      display: grid; grid-template-columns: 44px 1fr 1fr auto; gap: 8px; align-items: center;
+      padding: 8px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--bg);
+    }
+    .shot-edit-row img { width: 44px; height: 44px; object-fit: cover; border-radius: 7px; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12); color: #EF4444;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+    .btn-danger:hover { background: #EF4444; color: #fff; }
+    .section-divider {
+      font-size: 0.88rem; font-weight: 800; margin: 18px 0 12px;
+      padding-top: 14px; border-top: 1px solid var(--border); color: var(--blue);
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 880px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .shot-edit-row { grid-template-columns: 40px 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/nexapps-icon.png" alt="NexApps" class="brand-icon" />
+        <span class="brand-wordmark"><span class="nex">Nex</span><span class="apps">Apps</span></span>
+        <span class="pill pill-blue" style="margin-left:6px;">Admin</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Temayı değiştir"></button>
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">Siteyi Gör</a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm hidden">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Giriş Ekranı -->
+    <section id="loginView" class="login-card">
+      <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:6px;">Yönetici Girişi</h1>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:20px;">
+        Bu panel yalnızca yetkili NexApps yöneticisi içindir.
+      </p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">E-posta</label>
+          <input type="email" id="loginEmail" required autocomplete="username" placeholder="admin@ornek.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Şifre</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginSubmitBtn">Giriş Yap</button>
+      </form>
+      <p id="loginError" style="color:#EF4444;font-size:0.84rem;margin-top:12px;"></p>
+    </section>
+
+    <!-- Yönetim Paneli -->
+    <section id="dashboardView" class="hidden">
+      <div class="admin-grid">
+        <!-- Sol Liste -->
+        <aside class="panel-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <h2 style="font-size:1.05rem;font-weight:800;">Uygulamalar</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="newAppBtn">+ Yeni</button>
+          </div>
+
+          <div id="appsListContainer"></div>
+
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="importLocalBtn">
+              Mevcut apps-data.js Verisini Aktar
+            </button>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">
+              İlk kurulumda AURA kaydını tek tıkla veritabanına taşımak için kullan.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Sağ Form -->
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <div>
+              <h2 id="formHeading" style="font-size:1.2rem;font-weight:800;">Yeni Uygulama Ekle</h2>
+              <p style="font-size:0.83rem;color:var(--text-muted);">Kaydettiğin anda nexapps.tr üzerinde güncellenir.</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="deleteAppBtn">Uygulamayı Sil</button>
+          </div>
+
+          <form id="appForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Uygulama Adı *</label>
+                <input type="text" id="fName" required placeholder="Örn: AURA" />
+              </div>
+              <div class="form-group">
+                <label>Kısa Kimlik / Slug (Linkte görünür) *</label>
+                <input type="text" id="fId" required placeholder="Örn: aura" />
+              </div>
+              <div class="form-group full">
+                <label>Kısa Slogan *</label>
+                <input type="text" id="fTagline" required placeholder="Örn: Yeni nesil sosyal medya deneyimi" />
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <input type="text" id="fCategory" value="Uygulama" placeholder="Sosyal Medya, Oyun, Araçlar..." />
+              </div>
+              <div class="form-group">
+                <label>Rozet (Opsiyonel)</label>
+                <input type="text" id="fBadge" placeholder="Örn: Yeni Sürüm" />
+              </div>
+              <div class="form-group">
+                <label>Sürüm</label>
+                <input type="text" id="fVersion" value="1.0.0" placeholder="1.0.0" />
+              </div>
+              <div class="form-group">
+                <label>Dosya Boyutu</label>
+                <input type="text" id="fSize" placeholder="Örn: 74.9 MB" />
+              </div>
+              <div class="form-group">
+                <label>Min. Android Sürümü</label>
+                <input type="text" id="fMinAndroid" value="Android 7.0+" />
+              </div>
+              <div class="form-group">
+                <label>Güncelleme Tarihi</label>
+                <input type="text" id="fUpdatedAt" placeholder="Örn: 19 Aralık 2026" />
+              </div>
+              <div class="form-group">
+                <label>Paket Adı</label>
+                <input type="text" id="fPackageName" placeholder="com.nexapps.ornek" />
+              </div>
+              <div class="form-group">
+                <label>Sıralama No (Küçük olan üstte)</label>
+                <input type="number" id="fSortOrder" value="0" />
+              </div>
+            </div>
+
+            <div class="check-row">
+              <label class="check-label">
+                <input type="checkbox" id="fPublished" checked />
+                Sitede Yayında (Kapalıysa taslak kalır)
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="fFeatured" />
+                Ana Sayfada Öne Çıkar
+              </label>
+            </div>
+
+            <div class="section-divider">İndirme Bağlantısı ve Görseller</div>
+
+            <div class="form-group">
+              <label>Doğrudan APK İndirme Linki (GitHub Releases önerilir)</label>
+              <input type="text" id="fDownloadUrl" placeholder="https://github.com/suleymanunsal706-del/nexapps/releases/download/..." />
+            </div>
+
+            <div class="form-group">
+              <label>Uygulama İkonu (URL veya Yükle)</label>
+              <div class="inline-upload">
+                <input type="text" id="fIconUrl" placeholder="https://... veya assets/aura-icon.png" />
+                <input type="file" id="iconFileInput" accept="image/*" class="hidden" />
+                <button type="button" class="btn btn-secondary btn-sm" id="uploadIconBtn">Yükle</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Kapak Banner Görseli (16:9 — URL veya Yükle)</label>
+              <div class="inline-upload">
+                <input type="text" id="fBannerUrl" placeholder="https://... veya assets/screenshots/..." />
+                <input type="file" id="bannerFileInput" accept="image/*" class="hidden" />
+                <button type="button" class="btn btn-secondary btn-sm" id="uploadBannerBtn">Yükle</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Ekran Görüntüleri</label>
+              <div id="screenshotsEditor"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                <input type="file" id="shotsFileInput" accept="image/*" multiple class="hidden" />
+                <button type="button" class="btn btn-secondary btn-sm" id="uploadShotsBtn">+ Görsel Yükle (Çoklu)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="addShotUrlBtn">+ URL Satırı Ekle</button>
+              </div>
+            </div>
+
+            <div class="section-divider">Açıklamalar ve Özellikler</div>
+
+            <div class="form-group">
+              <label>Kart Özeti (Kısa tanıtım)</label>
+              <textarea id="fSummary" placeholder="Ana sayfa kartında görünecek kısa özet..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Detaylı Açıklama</label>
+              <textarea id="fDescription" placeholder="Detay penceresinde görünecek kapsamlı açıklama..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Öne Çıkan Özellikler (Her satıra 1 özellik yaz)</label>
+              <textarea id="fFeatures" placeholder="Hızlı ve sade arayüz&#10;Koyu tema desteği&#10;Ücretsiz kullanım"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Bu Sürümün Yenilikleri / Sürüm Notları (Her satıra 1 madde)</label>
+              <textarea id="fChangelogNotes" placeholder="İlk kararlı sürüm yayınlandı.&#10;Performans iyileştirmeleri yapıldı."></textarea>
+            </div>
+
+            <div class="section-divider">Mağaza Bağlantıları (Boş bırakılanlar gizlenir)</div>
+
+            <div class="form-grid">
+              <div class="form-group"><label>Samsung Galaxy Store</label><input type="text" id="sSamsung" /></div>
+              <div class="form-group"><label>Xiaomi GetApps</label><input type="text" id="sXiaomi" /></div>
+              <div class="form-group"><label>Huawei AppGallery</label><input type="text" id="sHuawei" /></div>
+              <div class="form-group"><label>Uptodown</label><input type="text" id="sUptodown" /></div>
+              <div class="form-group"><label>APKPure</label><input type="text" id="sApkpure" /></div>
+              <div class="form-group"><label>Google Play</label><input type="text" id="sPlayStore" /></div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
+              <button type="button" class="btn btn-secondary" id="resetFormBtn">Temizle</button>
+              <button type="submit" class="btn btn-primary" id="saveAppBtn">Kaydet ve Yayınla</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="apps-data.js"></script>
+  <script>
+    (function () {
+      // Tema
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("nexapps_theme") || "dark";
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem("nexapps_theme", t);
+        document.getElementById("themeToggle").textContent = t === "dark" ? "☀️" : "🌙";
+      }
+      applyTheme(savedTheme);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      const cfg = window.NEXAPPS_SUPABASE;
+      if (!cfg || !cfg.url || !cfg.anonKey || cfg.url.includes("PROJE_ID")) {
+        document.getElementById("loginError").textContent =
+          "Önce supabase-config.js dosyasına Supabase Project URL ve Anon Key bilgilerini girmelisin.";
+        return;
+      }
+
+      const sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const appsListContainer = document.getElementById("appsListContainer");
+      const screenshotsEditor = document.getElementById("screenshotsEditor");
+
+      let allApps = [];
+      let editingId = null;
+      let currentScreenshots = [];
+      let existingChangelog = [];
+      let existingLegal = {};
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function slugify(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+          .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      // Otomatik slug (sadece yeni kayıt eklerken)
+      document.getElementById("fName").addEventListener("input", (e) => {
+        if (!editingId) {
+          document.getElementById("fId").value = slugify(e.target.value);
+        }
+      });
+
+      // Giriş / Çıkış
+      async function checkSession() {
+        const { data } = await sb.auth.getSession();
+        if (data.session) {
+          loginView.classList.add("hidden");
+          dashboardView.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+          await fetchApps();
+        } else {
+          loginView.classList.remove("hidden");
+          dashboardView.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("loginError");
+        errEl.textContent = "";
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const btn = document.getElementById("loginSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Giriş yapılıyor...";
+
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        btn.disabled = false;
+        btn.textContent = "Giriş Yap";
+
+        if (error) {
+          errEl.textContent = "Giriş başarısız: E-posta veya şifre hatalı.";
+          return;
+        }
+        await checkSession();
+      });
+
+      logoutBtn.addEventListener("click", async () => {
+        await sb.auth.signOut();
+        await checkSession();
+      });
+
+      // Uygulamaları Listele
+      async function fetchApps() {
+        const { data, error } = await sb
+          .from("nexapps_apps")
+          .select("*")
+          .order("sort_order", { ascending: true })
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          showToast("Veriler alınamadı: " + error.message);
+          return;
+        }
+        allApps = data || [];
+        renderAppsList();
+      }
+
+      function renderAppsList() {
+        if (allApps.length === 0) {
+          appsListContainer.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">Henüz veritabanında uygulama yok. Yeni ekleyebilir veya aşağıdaki butonla AURA'yı aktarabilirsin.</p>`;
+          return;
+        }
+        appsListContainer.innerHTML = allApps.map((app) => `
+          <div class="app-list-item ${editingId === app.id ? "active" : ""}" data-id="${escapeHtml(app.id)}">
+            <div class="app-list-left">
+              <div class="app-list-thumb">
+                ${app.icon_url ? `<img src="${escapeHtml(app.icon_url)}" alt="" />` : escapeHtml((app.name || "NA").slice(0, 2).toUpperCase())}
+              </div>
+              <div style="min-width:0;">
+                <div class="app-list-name">${escapeHtml(app.name)}</div>
+                <div class="app-list-meta">v${escapeHtml(app.version)} • ${app.is_published ? "Yayında" : "Taslak"}</div>
+              </div>
+            </div>
+            <span class="pill ${app.featured ? "pill-cyan" : ""}">${app.featured ? "Öne Çıkan" : "Düzenle"}</span>
+          </div>
+        `).join("");
+
+        appsListContainer.querySelectorAll(".app-list-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const found = allApps.find((a) => a.id === el.getAttribute("data-id"));
+            if (found) fillForm(found);
+          });
+        });
+      }
+
+      // Ekran Görüntüsü Editörü
+      function renderScreenshotsEditor() {
+        if (currentScreenshots.length === 0) {
+          screenshotsEditor.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">Henüz ekran görüntüsü eklenmedi.</p>`;
+          return;
+        }
+        screenshotsEditor.innerHTML = currentScreenshots.map((s, idx) => `
+          <div class="shot-edit-row">
+            <img src="${escapeHtml(s.src)}" alt="" onerror="this.style.opacity=0.2" />
+            <input type="text" data-shot-src="${idx}" value="${escapeHtml(s.src)}" placeholder="Görsel URL" />
+            <input type="text" data-shot-cap="${idx}" value="${escapeHtml(s.caption || "")}" placeholder="Açıklama" />
+            <button type="button" class="btn btn-danger btn-sm" data-shot-del="${idx}">Sil</button>
+          </div>
+        `).join("");
+
+        screenshotsEditor.querySelectorAll("[data-shot-src]").forEach((inp) => {
+          inp.addEventListener("input", (e) => {
+            currentScreenshots[Number(inp.getAttribute("data-shot-src"))].src = e.target.value;
+          });
+        });
+        screenshotsEditor.querySelectorAll("[data-shot-cap]").forEach((inp) => {
+          inp.addEventListener("input", (e) => {
+            currentScreenshots[Number(inp.getAttribute("data-shot-cap"))].caption = e.target.value;
+          });
+        });
+        screenshotsEditor.querySelectorAll("[data-shot-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentScreenshots.splice(Number(btn.getAttribute("data-shot-del")), 1);
+            renderScreenshotsEditor();
+          });
+        });
+      }
+
+      // Görsel Yükleme (Supabase Storage)
+      async function uploadFile(file, folder) {
+        const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const base = slugify(file.name.replace(/\.[^/.]+$/, "")) || "gorsel";
+        const path = `${folder}/${Date.now()}-${base}.${ext}`;
+
+        const { error } = await sb.storage.from("nexapps-media").upload(path, file, { upsert: true });
+        if (error) throw error;
+
+        const { data } = sb.storage.from("nexapps-media").getPublicUrl(path);
+        return data.publicUrl;
+      }
+
+      document.getElementById("uploadIconBtn").addEventListener("click", () => document.getElementById("iconFileInput").click());
+      document.getElementById("iconFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          showToast("İkon yükleniyor...");
+          const url = await uploadFile(file, "icons");
+          document.getElementById("fIconUrl").value = url;
+          showToast("İkon yüklendi!");
+        } catch (err) {
+          showToast("Yükleme hatası: " + err.message);
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("uploadBannerBtn").addEventListener("click", () => document.getElementById("bannerFileInput").click());
+      document.getElementById("bannerFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          showToast("Kapak görseli yükleniyor...");
+          const url = await uploadFile(file, "banners");
+          document.getElementById("fBannerUrl").value = url;
+          showToast("Kapak görseli yüklendi!");
+        } catch (err) {
+          showToast("Yükleme hatası: " + err.message);
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("uploadShotsBtn").addEventListener("click", () => document.getElementById("shotsFileInput").click());
+      document.getElementById("shotsFileInput").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        showToast(`${files.length} görsel yükleniyor...`);
+        for (const file of files) {
+          try {
+            const url = await uploadFile(file, "screenshots");
+            currentScreenshots.push({ src: url, caption: "" });
+          } catch (err) {
+            showToast("Hata: " + err.message);
+          }
+        }
+        renderScreenshotsEditor();
+        showToast("Ekran görüntüleri eklendi!");
+        e.target.value = "";
+      });
+
+      document.getElementById("addShotUrlBtn").addEventListener("click", () => {
+        currentScreenshots.push({ src: "", caption: "" });
+        renderScreenshotsEditor();
+      });
+
+      // Form Doldur / Temizle
+      function resetForm() {
+        editingId = null;
+        existingChangelog = [];
+        existingLegal = {};
+        currentScreenshots = [];
+        document.getElementById("appForm").reset();
+        document.getElementById("fId").readOnly = false;
+        document.getElementById("fPublished").checked = true;
+        document.getElementById("fFeatured").checked = false;
+        document.getElementById("fCategory").value = "Uygulama";
+        document.getElementById("fVersion").value = "1.0.0";
+        document.getElementById("fMinAndroid").value = "Android 7.0+";
+        document.getElementById("fSortOrder").value = "0";
+        document.getElementById("formHeading").textContent = "Yeni Uygulama Ekle";
+        document.getElementById("saveAppBtn").textContent = "Kaydet ve Yayınla";
+        document.getElementById("deleteAppBtn").classList.add("hidden");
+        renderScreenshotsEditor();
+        renderAppsList();
+      }
+
+      function fillForm(app) {
+        editingId = app.id;
+        existingChangelog = Array.isArray(app.changelog) ? app.changelog : [];
+        existingLegal = app.legal && typeof app.legal === "object" ? app.legal : {};
+        currentScreenshots = (app.screenshots || []).map((s) =>
+          typeof s === "string" ? { src: s, caption: "" } : { src: s.src || "", caption: s.caption || "" }
+        );
+
+        document.getElementById("fId").value = app.id;
+        document.getElementById("fId").readOnly = true;
+        document.getElementById("fName").value = app.name || "";
+        document.getElementById("fTagline").value = app.short_tagline || "";
+        document.getElementById("fCategory").value = app.category || "";
+        document.getElementById("fBadge").value = app.badge || "";
+        document.getElementById("fVersion").value = app.version || "1.0.0";
+        document.getElementById("fSize").value = app.size || "";
+        document.getElementById("fMinAndroid").value = app.min_android || "Android 7.0+";
+        document.getElementById("fUpdatedAt").value = app.updated_at_text || "";
+        document.getElementById("fPackageName").value = app.package_name || "";
+        document.getElementById("fSortOrder").value = app.sort_order ?? 0;
+        document.getElementById("fPublished").checked = app.is_published !== false;
+        document.getElementById("fFeatured").checked = Boolean(app.featured);
+        document.getElementById("fDownloadUrl").value = app.download_url || "";
+        document.getElementById("fIconUrl").value = app.icon_url || "";
+        document.getElementById("fBannerUrl").value = app.banner_url || "";
+        document.getElementById("fSummary").value = app.summary || "";
+        document.getElementById("fDescription").value = app.description || "";
+        document.getElementById("fFeatures").value = (app.features || []).join("\n");
+
+        const latestNotes = existingChangelog[0]?.notes || [];
+        document.getElementById("fChangelogNotes").value = latestNotes.join("\n");
+
+        const st = app.stores || {};
+        document.getElementById("sSamsung").value = st.samsung || "";
+        document.getElementById("sXiaomi").value = st.xiaomi || "";
+        document.getElementById("sHuawei").value = st.huawei || "";
+        document.getElementById("sUptodown").value = st.uptodown || "";
+        document.getElementById("sApkpure").value = st.apkpure || "";
+        document.getElementById("sPlayStore").value = st.playStore || "";
+
+        document.getElementById("formHeading").textContent = `${app.name} Düzenleniyor`;
+        document.getElementById("saveAppBtn").textContent = "Değişiklikleri Kaydet";
+        document.getElementById("deleteAppBtn").classList.remove("hidden");
+        renderScreenshotsEditor();
+        renderAppsList();
+      }
+
+      document.getElementById("newAppBtn").addEventListener("click", resetForm);
+      document.getElementById("resetFormBtn").addEventListener("click", resetForm);
+
+      // Kaydet / Güncelle
+      document.getElementById("appForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = slugify(document.getElementById("fId").value);
+        if (!id) {
+          showToast("Geçerli bir kısa kimlik (slug) gir.");
+          return;
+        }
+
+        const version = document.getElementById("fVersion").value.trim() || "1.0.0";
+        const updatedAt = document.getElementById("fUpdatedAt").value.trim() || new Date().toLocaleDateString("tr-TR");
+        const notes = document.getElementById("fChangelogNotes").value
+          .split("\n").map((l) => l.trim()).filter(Boolean);
+
+        let nextChangelog = existingChangelog.slice();
+        if (notes.length > 0) {
+          if (nextChangelog.length > 0 && nextChangelog[0].version === version) {
+            nextChangelog[0] = { version, date: updatedAt, notes };
+          } else {
+            nextChangelog.unshift({ version, date: updatedAt, notes });
+          }
+        }
+
+        const payload = {
+          id,
+          name: document.getElementById("fName").value.trim(),
+          short_tagline: document.getElementById("fTagline").value.trim(),
+          category: document.getElementById("fCategory").value.trim() || "Uygulama",
+          badge: document.getElementById("fBadge").value.trim(),
+          version,
+          size: document.getElementById("fSize").value.trim(),
+          min_android: document.getElementById("fMinAndroid").value.trim() || "Android 7.0+",
+          updated_at_text: updatedAt,
+          package_name: document.getElementById("fPackageName").value.trim(),
+          sort_order: Number(document.getElementById("fSortOrder").value) || 0,
+          is_published: document.getElementById("fPublished").checked,
+          featured: document.getElementById("fFeatured").checked,
+          download_url: document.getElementById("fDownloadUrl").value.trim(),
+          icon_url: document.getElementById("fIconUrl").value.trim(),
+          banner_url: document.getElementById("fBannerUrl").value.trim(),
+          summary: document.getElementById("fSummary").value.trim(),
+          description: document.getElementById("fDescription").value.trim(),
+          features: document.getElementById("fFeatures").value.split("\n").map((l) => l.trim()).filter(Boolean),
+          changelog: nextChangelog,
+          screenshots: currentScreenshots.filter((s) => s.src && s.src.trim()),
+          stores: {
+            samsung: document.getElementById("sSamsung").value.trim(),
+            xiaomi: document.getElementById("sXiaomi").value.trim(),
+            huawei: document.getElementById("sHuawei").value.trim(),
+            uptodown: document.getElementById("sUptodown").value.trim(),
+            apkpure: document.getElementById("sApkpure").value.trim(),
+            playStore: document.getElementById("sPlayStore").value.trim()
+          },
+          legal: existingLegal
+        };
+
+        const btn = document.getElementById("saveAppBtn");
+        btn.disabled = true;
+
+        // Eğer bu uygulama öne çıkarıldıysa diğerlerinin öne çıkarma işaretini kaldır
+        if (payload.featured) {
+          await sb.from("nexapps_apps").update({ featured: false }).neq("id", id);
+        }
+
+        const { error } = await sb.from("nexapps_apps").upsert(payload, { onConflict: "id" });
+        btn.disabled = false;
+
+        if (error) {
+          showToast("Kaydetme hatası: " + error.message);
+          return;
+        }
+        showToast(`${payload.name} kaydedildi ve yayına alındı!`);
+        editingId = id;
+        await fetchApps();
+        const updated = allApps.find((a) => a.id === id);
+        if (updated) fillForm(updated);
+      });
+
+      // Silme
+      document.getElementById("deleteAppBtn").addEventListener("click", async () => {
+        if (!editingId) return;
+        if (!confirm(`"${editingId}" uygulamasını kalıcı olarak silmek istediğine emin misin?`)) return;
+
+        const { error } = await sb.from("nexapps_apps").delete().eq("id", editingId);
+        if (error) {
+          showToast("Silme hatası: " + error.message);
+          return;
+        }
+        showToast("Uygulama silindi.");
+        resetForm();
+        await fetchApps();
+      });
+
+      // Mevcut apps-data.js verisini tek tıkla Supabase'e aktarma
+      document.getElementById("importLocalBtn").addEventListener("click", async () => {
+        const localApps = window.NEXAPPS_DATA?.apps || [];
+        if (!localApps.length) {
+          showToast("apps-data.js içinde aktarılacak uygulama bulunamadı.");
+          return;
+        }
+        const rows = localApps.map((a, idx) => ({
+          id: a.id,
+          name: a.name,
+          short_tagline: a.shortTagline || "",
+          category: a.category || "Uygulama",
+          featured: Boolean(a.featured),
+          badge: a.badge || "",
+          version: a.version || "1.0.0",
+          build_number: a.buildNumber || 1,
+          size: a.size || "",
+          min_android: a.minAndroid || "Android 7.0+",
+          package_name: a.packageName || "",
+          updated_at_text: a.updatedAt || "",
+          icon_url: a.iconUrl || "",
+          banner_url: a.bannerUrl || "",
+          accent_gradient: a.accentGradient || "linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%)",
+          download_url: a.downloadUrl || "",
+          stores: a.stores || {},
+          summary: a.summary || "",
+          description: a.description || "",
+          features: a.features || [],
+          changelog: a.changelog || [],
+          screenshots: a.screenshots || [],
+          legal: a.legal || {},
+          is_published: true,
+          sort_order: idx
+        }));
+
+        const { error } = await sb.from("nexapps_apps").upsert(rows, { onConflict: "id" });
+        if (error) {
+          showToast("Aktarım hatası: " + error.message);
+          return;
+        }
+        showToast(`${rows.length} uygulama veritabanına aktarıldı!`);
+        await fetchApps();
+      });
+
+      resetForm();
+      checkSession();
+    })();
+  </script>
+</body>
+</html>
