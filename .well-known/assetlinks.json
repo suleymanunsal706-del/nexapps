@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aura.social.aura_app",
+      "sha256_cert_fingerprints": [
+        "A8:C9:4D:67:4D:6B:94:CF:79:D3:FE:6F:8B:78:15:DA:15:20:E3:F8:45:3E:DF:7E:32:41:97:AE:03:B4:1F:C5",
+        "98:CE:F5:56:DE:F4:7A:B6:A7:7F:C7:3D:07:47:D1:05:33:0C:1C:81:7C:C1:0F:5A:A5:B1:FD:29:68:CC:08:DF"
+      ]
+    }
+  }
+]
