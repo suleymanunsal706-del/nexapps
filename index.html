@@ -3,177 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA — Yeni Nesil Sosyal Medya</title>
+  <title>NexApps — Modern ve Hızlı Android Uygulamaları</title>
+  <meta name="description" content="NexApps Mobil Uygulama Stüdyosu. Günlük hayat için modern, hızlı ve güvenli Android uygulamalarını ve resmi imzalı APK sürümlerini doğrudan keşfedin ve indirin." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1D63ED" />
+  <link rel="canonical" href="https://nexapps.tr/" />
 
-  <!-- WhatsApp & Sosyal Medya Küçük Resim (Logo) Önizlemesi -->
+  <!-- Open Graph / Sosyal Medya Paylaşım Kartı -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AURA" />
-  <meta property="og:url" content="https://nexapps.tr/aura/" />
-  <meta property="og:title" content="AURA" />
-  <meta property="og:description" content="Paylaşılan profili, gönderiyi veya Reels videosunu AURA uygulamasında görüntüle." />
-  <meta property="og:image" content="https://nexapps.tr/assets/aura_icon.jpeg" />
-  <meta property="og:image:secure_url" content="https://nexapps.tr/assets/aura_icon.jpeg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="AURA" />
-  <meta name="twitter:description" content="Paylaşılan içeriği AURA uygulamasında görüntüle." />
-  <meta name="twitter:image" content="https://nexapps.tr/assets/aura_icon.jpeg" />
+  <meta property="og:site_name" content="NexApps" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://nexapps.tr/" />
+  <meta property="og:title" content="NexApps — Modern ve Hızlı Android Uygulamaları" />
+  <meta property="og:description" content="NexApps tarafından geliştirilen resmi ve imzalı Android uygulamalarını güvenle keşfedin ve doğrudan indirin." />
+  <meta property="og:image" content="https://nexapps.tr/assets/screenshots/aura-07-kapak-banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="NexApps — Modern Android Uygulamaları" />
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #0b1020;
-      color: #f8fafc;
-    }
-    .topbar {
-      width: 100%;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(11, 16, 32, 0.9);
-    }
-    .home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 12px;
-      background: #131b31;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .home-btn:active, .home-btn:hover {
-      background: #1b2644;
-      border-color: rgba(6, 182, 212, 0.6);
-    }
-    .brand-tag {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #94a3b8;
-    }
-    .main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 20px;
-      text-align: center;
-    }
-    .card {
-      max-width: 400px;
-      width: 100%;
-      background: #131b31;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 32px 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-    .logo-wrap {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
-      padding: 2px;
-      background: linear-gradient(135deg, #1D63ED, #06B6D4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.25);
-    }
-    .logo-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      background: #0b1020;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .logo-fallback {
-      display: none;
-      font-size: 2rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #60A5FA, #06B6D4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    h1 { font-size: 1.45rem; margin-bottom: 10px; }
-    p { font-size: 0.95rem; color: #94a3b8; line-height: 1.5; margin-bottom: 24px; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1D63ED, #06B6D4);
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1rem;
-    }
-  </style>
+  <!-- X (Twitter) Paylaşım Kartı -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NexApps — Modern ve Hızlı Android Uygulamaları" />
+  <meta name="twitter:description" content="NexApps tarafından geliştirilen resmi ve imzalı Android uygulamalarını güvenle keşfedin ve doğrudan indirin." />
+  <meta name="twitter:image" content="https://nexapps.tr/assets/screenshots/aura-07-kapak-banner.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/nexapps-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Site Adı ve Marka Şeması (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nexapps.tr/#website",
+        "name": "NexApps",
+        "alternateName": ["NexApps Mobil Uygulama Stüdyosu", "nexapps.tr"],
+        "url": "https://nexapps.tr/",
+        "inLanguage": "tr-TR",
+        "description": "Günlük hayat için modern, hızlı ve güvenli Android uygulamaları ve resmi imzalı APK dağıtım platformu."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://nexapps.tr/#organization",
+        "name": "NexApps",
+        "url": "https://nexapps.tr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nexapps.tr/assets/nexapps-logo.png"
+        },
+        "sameAs": [
+          "https://github.com/suleymanunsal706-del/nexapps"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="home-btn" href="https://nexapps.tr/">
-      <span>←</span>
-      <span>Ana Sayfa</span>
-    </a>
-    <span class="brand-tag">NexApps</span>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/nexapps-icon.png" alt="NexApps" class="brand-icon" />
+        <span class="brand-wordmark">
+          <span class="nex">Nex</span><span class="apps">Apps</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#one-cikan">Öne Çıkan</a>
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#kurulum">Kurulum</a>
+        <a href="#destek">Destek</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Temayı değiştir"></button>
+        <a href="#uygulamalar" class="btn btn-primary btn-sm">Uygulamaları Gör</a>
+      </div>
+    </div>
   </header>
 
-  <main class="main">
-    <div class="card">
-      <div class="logo-wrap">
-        <div class="logo-inner">
-          <img
-            src="https://nexapps.tr/assets/aura_icon.jpeg"
-            alt="AURA Logo"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <span class="logo-fallback">A</span>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            NexApps Mobil Uygulama Stüdyosu
+          </div>
+          <h1>
+            Günlük hayat için <span class="gradient-text">modern ve hızlı</span> Android uygulamaları.
+          </h1>
+          <p class="hero-desc">
+            Gereksiz karmaşadan uzak, sade tasarımlı ve güvenli mobil uygulamalar geliştiriyoruz. Tüm resmi ve imzalı APK sürümlerimize doğrudan NexApps üzerinden ulaşabilirsiniz.
+          </p>
+          <div class="hero-actions">
+            <a href="#one-cikan" class="btn btn-primary">Öne Çıkanı Keşfet</a>
+            <a href="#uygulamalar" class="btn btn-secondary">Tüm Uygulamalar</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="statAppCount">1 Uygulama</strong>
+              <span>Aktif ve güncel</span>
+            </div>
+            <div class="stat-item">
+              <strong>İmzalı APK</strong>
+              <span>Resmi ve güvenli dağıtım</span>
+            </div>
+            <div class="stat-item">
+              <strong>Ücretsiz</strong>
+              <span>Doğrudan hızlı indirme</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-logo-wrap">
+            <img src="assets/nexapps-logo.png" alt="NexApps Logo" />
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-muted);">
+            Tüm NexApps projeleri tek çatı altında. Yeni sürümler ilk olarak burada yayınlanır.
+          </p>
+          <div class="hero-card-tags">
+            <span class="pill pill-blue">Android</span>
+            <span class="pill pill-cyan">Doğrudan İndirme</span>
+            <span class="pill">Otomatik Güncelleme</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <h1 id="title">AURA'da Görüntüle</h1>
-      <p id="desc">Bu içeriği görüntülemek için telefonunuzda AURA uygulamasının yüklü olması gerekir.</p>
-      <a class="btn" href="https://nexapps.tr/#one-cikan">AURA APK İndir</a>
-    </div>
+    <section class="section" id="one-cikan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Öne Çıkan Uygulama</h2>
+            <p class="section-subtitle">En güncel yayınımızla hemen tanışın.</p>
+          </div>
+        </div>
+        <div id="featuredContainer"></div>
+      </div>
+    </section>
+
+    <section class="section" id="uygulamalar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tüm Uygulamalar</h2>
+            <p class="section-subtitle">Kategoriye göre filtreleyin veya uygulama adına göre arayın.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" id="filterPills"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Uygulama ara..." />
+          </div>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="kurulum">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">APK Nasıl Kurulur?</h2>
+            <p class="section-subtitle">Resmi NexApps sürümlerini telefonunuza 30 saniyede kurabilirsiniz.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Resmi APK Dosyasını İndirin</h3>
+            <p>İstediğiniz uygulamanın altındaki <strong>APK İndir</strong> butonuna dokunarak imzalı güncel sürümü cihazınıza kaydedin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Kurulum İznini Onaylayın</h3>
+            <p>İndirilen dosyaya dokunun. Android sorarsa tarayıcınız için <strong>"Bu kaynaktan izin ver"</strong> seçeneğini bir kez aktif edin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Yükle'ye Basın ve Kullanın</h3>
+            <p>Yükleme tamamlandığında uygulama ana ekranınızda hazır olur. Yeni sürümler çıktığında uygulama içinden bilgilendirilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="destek">
+      <div class="container">
+        <div class="support-banner">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px;">Destek ve İletişim</h2>
+            <p class="section-subtitle" style="margin-top:0;">
+              Öneri, hata bildirimi, iş birliği veya hesap desteği için bize doğrudan e-posta gönderebilirsiniz.
+            </p>
+          </div>
+          <a id="supportEmailLink" href="mailto:destek@nexapps.app" class="btn btn-primary">
+            destek@nexapps.app
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const u = params.get("u");
-    const p = params.get("p");
-    const r = params.get("r");
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="footerYear">2026</span> <strong>NexApps</strong>. Tüm hakları saklıdır.</div>
+      <div class="footer-links">
+        <a href="legal.html?doc=privacy">NexApps Gizlilik Politikası</a>
+        <a href="legal.html?doc=terms">Kullanım Koşulları</a>
+        <a href="legal.html?doc=delete">Hesap Silme</a>
+      </div>
+    </div>
+  </footer>
 
-    if (u) {
-      document.getElementById("title").textContent = "@" + u;
-      document.getElementById("desc").textContent = "@" + u + " profilini AURA uygulamasında görmek için aşağıdan AURA'yı indirebilirsiniz.";
-    } else if (r) {
-      document.getElementById("title").textContent = "AURA Reels";
-      document.getElementById("desc").textContent = "Paylaşılan bu Reels videosunu izlemek için AURA uygulamasını indirin.";
-    } else if (p) {
-      document.getElementById("title").textContent = "AURA Gönderisi";
-      document.getElementById("desc").textContent = "Paylaşılan bu gönderiyi görmek için AURA uygulamasını indirin.";
-    }
-  </script>
+  <!-- Uygulama Detay Modalı -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modalContent"></div>
+  </div>
+
+  <!-- Tam Ekran Görsel Görüntüleyici (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Önceki görsel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sonraki görsel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="apps-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
