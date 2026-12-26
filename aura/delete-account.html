@@ -5,31 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA — Hesap ve Veri Silme</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 28px 18px 48px; line-height: 1.65; color: #111827; background: #fff; }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    h2 { font-size: 18px; margin-top: 26px; color: #0f172a; }
-    .box { background: #f3f4f6; padding: 16px 18px; border-radius: 12px; margin: 16px 0; }
-    a { color: #0284c7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b1020; color: #f8fafc; line-height: 1.6; min-height: 100vh; }
+    .topbar {
+      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(11,16,32,0.92);
+    }
+    .back-btn {
+      color: #f8fafc; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 12px; background: #131b31;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { font-size: 0.85rem; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+    .hero {
+      background: #131b31; border: 1px solid rgba(239,68,68,0.35); border-radius: 20px;
+      padding: 24px; margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; color: #fca5a5; background: rgba(239,68,68,0.14); margin-bottom: 10px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .meta { font-size: 0.88rem; color: #94a3b8; }
+    .card {
+      background: #131b31; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      padding: 20px; margin-bottom: 14px;
+    }
+    h2 { font-size: 1.08rem; color: #38bdf8; margin-bottom: 8px; }
+    p, li { font-size: 0.94rem; color: #cbd5e1; }
+    ol, ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    .btn {
+      display: inline-block; margin-top: 12px; padding: 12px 18px; border-radius: 12px;
+      background: linear-gradient(135deg, #1D63ED, #06B6D4); color: #fff;
+      font-weight: 700; text-decoration: none; font-size: 0.92rem;
+    }
+    a.link { color: #38bdf8; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>AURA Hesap ve Veri Silme</h1>
-  <p>AURA hesabınızı ve hesabınızla ilişkili tüm verileri dilediğiniz zaman kalıcı olarak silebilirsiniz.</p>
+  <header class="topbar">
+    <a class="back-btn" href="./index.html">← AURA Sayfası</a>
+    <span class="brand">NexApps</span>
+  </header>
 
-  <h2>Uygulama İçinden Anında Silme</h2>
-  <div class="box">
-    <ol>
-      <li>AURA uygulamasında hesabınıza giriş yapın.</li>
-      <li>Sağ alttan <strong>Profil</strong> sekmesine geçin ve sağ üstteki menüden <strong>Ayarlar</strong> ekranını açın.</li>
-      <li><strong>Güvenlik ve yönetim</strong> bölümündeki <strong>Hesabımı Kalıcı Olarak Sil</strong> seçeneğine dokunun.</li>
-      <li>Onay kutusuna <strong>SİL</strong> yazarak işlemi tamamlayın.</li>
-    </ol>
-  </div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">AURA • NexApps</span>
+      <h1>Hesap ve Veri Silme</h1>
+      <p class="meta">AURA hesabınızı ve tüm kişisel verilerinizi istediğiniz zaman kalıcı olarak silebilirsiniz.</p>
+    </section>
 
-  <h2>Uygulamaya Erişemiyorsanız</h2>
-  <p>Hesabınıza giriş yapamıyorsanız kayıtlı e-posta adresinizden <a href="mailto:destek@aurasocial.app?subject=AURA%20Hesap%20Silme%20Talebi">destek@aurasocial.app</a> adresine kullanıcı adınızı belirterek hesap silme talebi gönderebilirsiniz. Talebiniz en geç 7 iş günü içinde işleme alınır.</p>
+    <section class="card">
+      <h2>1. Uygulama İçinden Anında Silme (Önerilen)</h2>
+      <ol>
+        <li>AURA uygulamasında hesabınıza giriş yapın.</li>
+        <li><strong>Profil</strong> sekmesine geçip sağ üstteki menü (☰) simgesine dokunun.</li>
+        <li><strong>Ayarlar ve hareketler → Güvenlik ve yönetim → Hesabımı Kalıcı Olarak Sil</strong> seçeneğine dokunun.</li>
+        <li>Onay kutusuna <strong>SİL</strong> yazarak işlemi tamamlayın.</li>
+      </ol>
+    </section>
 
-  <h2>Silinen Veriler</h2>
-  <p>Hesap silme işlemi tamamlandığında profil bilgileriniz, gönderileriniz, Reels videolarınız, hikayeleriniz, notlarınız, beğenileriniz, yorumlarınız, takip ilişkileriniz ve mesajlarınız kalıcı olarak silinir ve geri getirilemez.</p>
+    <section class="card">
+      <h2>2. Silinen Veriler</h2>
+      <ul>
+        <li>Profil bilgileriniz, kullanıcı adınız ve profil fotoğrafınız</li>
+        <li>Tüm gönderileriniz, kısa videolarınız, hikayeleriniz ve öne çıkan albümleriniz</li>
+        <li>Yorumlarınız, beğenileriniz, takip ilişkileriniz, notlarınız ve mesajlarınız</li>
+      </ul>
+      <p style="margin-top: 8px;">Silme işlemi kalıcıdır ve geri alınamaz.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Uygulamaya Erişemiyorsanız (E-posta ile Talep)</h2>
+      <p>Uygulamaya giriş yapamıyorsanız hesabınıza kayıtlı e-posta adresinden kullanıcı adınızı belirterek bize yazın; doğrulama sonrası hesabınız en geç 7 iş günü içinde kalıcı olarak silinir.</p>
+      <a class="btn" href="mailto:suleymanunsal706@gmail.com?subject=AURA%20Hesap%20Silme%20Talebi">
+        E-posta ile Silme Talebi Gönder
+      </a>
+      <p style="margin-top: 12px; font-size: 0.85rem; color: #94a3b8;">
+        Destek adresi: <a class="link" href="mailto:suleymanunsal706@gmail.com">suleymanunsal706@gmail.com</a> ·
+        <a class="link" href="./privacy.html">Gizlilik Politikası</a>
+      </p>
+    </section>
+  </main>
 </body>
 </html>
