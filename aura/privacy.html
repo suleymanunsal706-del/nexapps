@@ -5,48 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA — Gizlilik Politikası</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 28px 18px 48px; line-height: 1.65; color: #111827; background: #fff; }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    h2 { font-size: 18px; margin-top: 28px; color: #0f172a; }
-    .meta { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
-    a { color: #0284c7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b1020; color: #f8fafc; line-height: 1.6; min-height: 100vh; }
+    .topbar {
+      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(11,16,32,0.92);
+    }
+    .back-btn {
+      color: #f8fafc; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 12px; background: #131b31;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand { font-size: 0.85rem; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+    .hero {
+      background: #131b31; border: 1px solid rgba(6,182,212,0.3); border-radius: 20px;
+      padding: 24px; margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; color: #67e8f9; background: rgba(6,182,212,0.14); margin-bottom: 10px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .meta { font-size: 0.85rem; color: #94a3b8; }
+    .card {
+      background: #131b31; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      padding: 20px; margin-bottom: 14px;
+    }
+    h2 { font-size: 1.08rem; color: #38bdf8; margin-bottom: 8px; }
+    p, li { font-size: 0.94rem; color: #cbd5e1; }
+    ul { padding-left: 18px; margin-top: 6px; }
+    li { margin-bottom: 5px; }
+    a.link { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    a.link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <h1>AURA Gizlilik Politikası</h1>
-  <p class="meta">Son güncelleme: Aralık 2026 • İletişim: <a href="mailto:destek@aurasocial.app">destek@aurasocial.app</a></p>
+  <header class="topbar">
+    <a class="back-btn" href="./index.html">← AURA Sayfası</a>
+    <span class="brand">NexApps</span>
+  </header>
 
-  <p>AURA Sosyal Medya uygulaması ("AURA"), kullanıcılarının gizliliğini korumayı taahhüt eder. Bu politika, uygulamayı kullandığınızda hangi verilerin toplandığını, nasıl işlendiğini ve haklarınızı açıklar.</p>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">AURA • NexApps</span>
+      <h1>Gizlilik Politikası</h1>
+      <p class="meta">Son güncelleme: Aralık 2026</p>
+    </section>
 
-  <h2>1. Toplanan Veriler</h2>
-  <ul>
-    <li><strong>Hesap Bilgileri:</strong> E-posta adresi, kullanıcı adı, görünen ad, biyografi, profil fotoğrafı ve isteğe bağlı eklediğiniz web sitesi / iletişim bilgileri.</li>
-    <li><strong>Kullanıcı İçerikleri:</strong> Paylaştığınız gönderiler, fotoğraflar, Reels videoları, 24 saatlik hikayeler, notlar, yorumlar, anketler ve doğrudan mesajlar (DM).</li>
-    <li><strong>Geri Bildirim ve Güvenlik Kayıtları:</strong> Uygulama içi şikayet bildirimleri, engellenen kullanıcı listesi ve gönüllü gönderdiğiniz beta geri bildirimleri (sürüm ve platform bilgisi dahil).</li>
-    <li><strong>Bildirim Belirteci:</strong> Anlık bildirim gönderebilmek için cihazınıza özel Firebase Cloud Messaging (FCM) belirteci.</li>
-  </ul>
+    <section class="card">
+      <h2>1. Toplanan Bilgiler</h2>
+      <p>AURA hesabınızı oluştururken ve kullanırken sağladığınız ad soyad, kullanıcı adı, e-posta adresi, profil fotoğrafı, biyografi, paylaşılan gönderiler, kısa videolar, 24 saatlik hikayeler, notlar ve doğrudan mesaj içerikleri yalnızca uygulama hizmetlerinin sunulması amacıyla işlenir.</p>
+    </section>
 
-  <h2>2. İzinler ve Kullanım Amaçları</h2>
-  <ul>
-    <li><strong>İnternet ve Ağ Durumu:</strong> Uygulama içeriklerini yüklemek ve bağlantı durumunu göstermek için.</li>
-    <li><strong>Mikrofon (İsteğe Bağlı):</strong> Yalnızca DM içinde sesli mesaj kaydetmek istediğinizde kullanılır.</li>
-    <li><strong>Bildirimler (İsteğe Bağlı):</strong> Beğeni, yorum, takip ve yeni mesaj bildirimleri için kullanılır.</li>
-    <li><strong>Medya Seçimi:</strong> Fotoğraf ve video paylaşımında Android sistem seçicisi kullanılır; uygulama arka planda cihaz galerinizi taramaz.</li>
-  </ul>
+    <section class="card">
+      <h2>2. İletişim Bilgileri ve Hareket Durumu</h2>
+      <p>Ayarlar bölümünden isteğe bağlı eklediğiniz iletişim e-postası ve telefon numarası varsayılan olarak gizlidir. Yalnızca sizin "Herkese Açık" konumuna getirdiğiniz bilgiler profilinizde görüntülenir. Hareket durumunuzu kapattığınızda çevrimiçi ve son görülme bilginiz diğer kullanıcılara gösterilmez.</p>
+    </section>
 
-  <h2>3. Verilerin Saklanması ve Paylaşımı</h2>
-  <p>Verileriniz güvenli bulut altyapısında (Supabase) şifreli bağlantılar (HTTPS/TLS) üzerinden saklanır ve anlık bildirim iletimi için Google Firebase kullanılır. Kişisel verileriniz üçüncü taraflara satılmaz veya reklam amaçlı paylaşılmaz.</p>
+    <section class="card">
+      <h2>3. Cihaz İzinleri</h2>
+      <ul>
+        <li><strong>Medya / Galeri:</strong> Fotoğraf, kısa video ve hikaye paylaşmak için.</li>
+        <li><strong>Mikrofon:</strong> Yalnızca sohbet içinde sesli mesaj kaydetmek istediğinizde.</li>
+        <li><strong>Bildirimler:</strong> Beğeni, yorum, takip ve mesaj bildirimlerini iletmek için.</li>
+      </ul>
+    </section>
 
-  <h2>4. Güvenlik, Şikayet ve Engelleme</h2>
-  <p>Kullanıcılar uygunsuz içerikleri ve hesapları uygulama içinden şikayet edebilir veya engelleyebilir. Şikayetler moderasyon ekibi tarafından incelenir.</p>
+    <section class="card">
+      <h2>4. Veri Güvenliği ve Paylaşım</h2>
+      <p>Verileriniz şifreli bağlantılar (HTTPS/TLS) üzerinden iletilir ve satır bazlı erişim kurallarıyla korunur. Kişisel verileriniz hiçbir şekilde reklam ağlarına veya üçüncü taraflara satılmaz.</p>
+    </section>
 
-  <h2>5. Veri ve Hesap Silme Hakkı</h2>
-  <p>Hesabınızı ve ilişkili tüm verilerinizi dilediğiniz zaman uygulama içinden <strong>Ayarlar → Hesabımı Kalıcı Olarak Sil</strong> adımlarını izleyerek kalıcı olarak silebilirsiniz. Ayrıntılar için <a href="./delete-account.html">Hesap Silme Sayfası</a>nı ziyaret edebilirsiniz.</p>
-
-  <h2>6. Çocukların Gizliliği</h2>
-  <p>AURA, 13 yaşın altındaki çocuklara yönelik değildir ve bilerek bu yaş grubundan kişisel veri toplamaz.</p>
-
-  <h2>7. İletişim</h2>
-  <p>Gizlilikle ilgili tüm talepleriniz için <a href="mailto:destek@aurasocial.app">destek@aurasocial.app</a> adresinden bize ulaşabilirsiniz.</p>
+    <section class="card">
+      <h2>5. Hesap Silme ve İletişim</h2>
+      <p>Hesabınızı ve ilişkili tüm verilerinizi dilediğiniz an uygulama içinden veya <a class="link" href="./delete-account.html">Hesap Silme Sayfası</a> üzerinden kalıcı olarak silebilirsiniz. Gizlilikle ilgili tüm talepleriniz için: <a class="link" href="mailto:suleymanunsal706@gmail.com">suleymanunsal706@gmail.com</a></p>
+    </section>
+  </main>
 </body>
 </html>
