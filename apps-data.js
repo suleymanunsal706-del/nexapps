@@ -12,7 +12,7 @@ window.NEXAPPS_DATA = {
     supportEmail: "destek@nexapps.app",
     year: "2026",
     legal: {
-      lastUpdated: "18 Aralık 2026",
+      lastUpdated: "27 Aralık 2026",
       privacySections: [
         {
           title: "1. Genel Gizlilik Yaklaşımı",
@@ -74,17 +74,17 @@ window.NEXAPPS_DATA = {
       category: "Sosyal Medya",
       featured: true,
       badge: "Yeni Sürüm",
-      version: "1.0.0",
-      buildNumber: 1,
-      size: "74.9 MB",
+      version: "1.0.1",
+      buildNumber: 2,
+      size: "77.3 MB",
       minAndroid: "Android 7.0+",
       packageName: "com.aura.social.aura_app",
-      updatedAt: "18 Aralık 2026",
+      updatedAt: "27 Aralık 2026",
       iconUrl: "assets/aura-icon.png",
       bannerUrl: "assets/screenshots/aura-07-kapak-banner.jpg",
-      accentGradient: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)",
-      // Resmi GitHub Releases doğrudan APK indirme bağlantısı:
-      downloadUrl: "https://github.com/suleymanunsal706-del/nexapps/releases/download/aura-v1.0.0/AURA.apk",
+      accentGradient: "linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%)",
+      // Resmi GitHub Releases en güncel otomatik APK indirme bağlantısı:
+      downloadUrl: "https://github.com/suleymanunsal706-del/nexapps/releases/latest/download/AURA.apk",
       // Mağaza onayları geldikçe linkleri buraya ekle (boş olanlar otomatik gizlenir):
       stores: {
         samsung: "",
@@ -95,24 +95,35 @@ window.NEXAPPS_DATA = {
         playStore: ""
       },
       summary:
-        "Fotoğraflarını, Reels videolarını ve hikayelerini paylaş; arkadaşlarınla anlık mesajlaş, sesli not gönder, anketler oluştur ve kendi topluluğunu kur.",
+        "Fotoğraflarını, kısa videolarını ve hikayelerini paylaş; arkadaşlarınla anlık mesajlaş, sesli not gönder, anketler oluştur ve kendi topluluğunu kur.",
       description:
-        "AURA; hız, gizlilik ve modern tasarımı bir araya getiren yeni nesil bir sosyal medya uygulamasıdır. Çoklu fotoğraf gönderileri, tam ekran Reels akışı, yakın arkadaş hikayeleri, sesli mesaj destekli anlık DM, çoklu hesap geçişi ve gelişmiş gizlilik kontrolleri tek uygulamada.",
+        "AURA; hız, gizlilik ve modern tasarımı bir araya getiren yeni nesil bir sosyal medya uygulamasıdır. Çoklu fotoğraf gönderileri, tam ekran Videolar akışı, yakın arkadaş hikayeleri, karşılıklı aktiflik durumu, sesli mesaj destekli anlık DM, küfür ve spam kalkanı ile gelişmiş gizlilik kontrolleri tek uygulamada.",
       features: [
-        "Çoklu fotoğraf gönderileri, müzik ve anket desteği",
-        "Tam ekran akıcı Reels video deneyimi",
-        "24 saatlik hikayeler ve Yakın Arkadaşlar listesi",
-        "Gönderi paylaşımlı anlık DM ve sesli mesaj",
-        "Gizli hesap, takip istekleri, engelleme ve şikayet koruması",
-        "Tek dokunuşla çoklu hesap geçişi ve Açık/Koyu tema"
+        "Çoklu fotoğraf gönderileri, müzik, yorum düzenleme ve anket desteği",
+        "Tam ekran akıcı Videolar deneyimi",
+        "24 saatlik hikayeler, profil fotoğrafından hikaye açma ve Yakın Arkadaşlar listesi",
+        "Gönderi paylaşımlı anlık DM, sesli mesaj ve karşılıklı aktiflik durumu",
+        "Yerleşik küfür/spam kalkanı, gizli hesap, takip istekleri, engelleme ve şikayet koruması",
+        "Tek dokunuşla çoklu hesap geçişi ve canlı mavi Açık/Koyu tema"
       ],
       changelog: [
+        {
+          version: "1.0.1",
+          date: "27 Aralık 2026",
+          notes: [
+            "Yeni canlı elektrik mavi & turkuaz AURA teması ve güncellenen üst bar ikonları.",
+            "Karşılıklı aktiflik durumu (çevrimiçi / son görülme) ve gizlilik ayarı eklendi.",
+            "Yorum düzenleme ve profil fotoğrafından doğrudan aktif hikaye açma özelliği eklendi.",
+            "Yerleşik Türkçe küfür/spam kalkanı ve uygulama içi otomatik güncelleme kontrolü eklendi.",
+            "Kısa video bölümü tamamen Videolar olarak yenilendi ve arayüz iyileştirmeleri yapıldı."
+          ]
+        },
         {
           version: "1.0.0",
           date: "18 Aralık 2026",
           notes: [
             "AURA ilk kararlı sürümüyle yayında.",
-            "Gönderi, Reels, Hikaye, Öne Çıkanlar ve Sesli Mesaj destekli DM eklendi.",
+            "Gönderi, Videolar, Hikaye, Öne Çıkanlar ve Sesli Mesaj destekli DM eklendi.",
             "Doğrulanmış hesap rozeti, gizli hesap ve moderasyon altyapısı tamamlandı."
           ]
         }
@@ -144,12 +155,12 @@ window.NEXAPPS_DATA = {
         }
       ],
       legal: {
-        lastUpdated: "18 Aralık 2026",
+        lastUpdated: "27 Aralık 2026",
         privacySections: [
           {
             title: "1. Toplanan Bilgiler",
             body:
-              "AURA hesabınızı oluştururken ve kullanırken verdiğiniz ad soyad, kullanıcı adı, e-posta adresi, profil fotoğrafı, biyografi, paylaşılan gönderiler, Reels videoları, hikayeler ve mesaj içerikleri yalnızca uygulama hizmetlerini sunmak amacıyla işlenir."
+              "AURA hesabınızı oluştururken ve kullanırken verdiğiniz ad soyad, kullanıcı adı, e-posta adresi, profil fotoğrafı, biyografi, paylaşılan gönderiler, videolar, hikayeler ve mesaj içerikleri yalnızca uygulama hizmetlerini sunmak amacıyla işlenir."
           },
           {
             title: "2. İletişim Bilgileri ve Gizlilik Tercihleri",
@@ -186,7 +197,7 @@ window.NEXAPPS_DATA = {
           {
             title: "3. Şikayet ve Engelleme",
             body:
-              "Rahatsız edici kullanıcıları profil menüsünden anında engelleyebilir, kural dışı gönderi, Reels veya hesapları şikayet edebilirsiniz."
+              "Rahatsız edici kullanıcıları profil menüsünden anında engelleyebilir, kural dışı gönderi, video veya hesapları şikayet edebilirsiniz."
           },
           {
             title: "4. İçerik Sorumluluğu",
@@ -196,7 +207,7 @@ window.NEXAPPS_DATA = {
         ],
         accountDeletion: {
           intro:
-            "AURA hesabınızı ve ilişkili tüm verilerinizi (profil bilgileri, gönderiler, Reels videoları, hikayeler, yorumlar ve mesajlar) istediğiniz zaman kalıcı olarak silebilirsiniz.",
+            "AURA hesabınızı ve ilişkili tüm verilerinizi (profil bilgileri, gönderiler, videolar, hikayeler, yorumlar ve mesajlar) istediğiniz zaman kalıcı olarak silebilirsiniz.",
           steps: [
             "AURA uygulamasını açın ve hesabınıza giriş yapın.",
             "Sağ alttan Profil sekmesine, ardından sağ üstteki Ayarlar (dişli) simgesine dokunun.",
