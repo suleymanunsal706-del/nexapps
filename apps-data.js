@@ -9,10 +9,10 @@ window.NEXAPPS_DATA = {
     tagline: "Modern, hızlı ve güvenli Android uygulamaları.",
     description:
       "NexApps; günlük hayatı kolaylaştıran, sade tasarımlı ve yüksek performanslı mobil uygulamalar geliştiren bağımsız bir yazılım stüdyosudur. Tüm uygulamalarımızı buradan doğrudan ve güvenli şekilde indirebilirsiniz.",
-    supportEmail: "destek@nexapps.app",
+    supportEmail: "suleymanunsal706@gmail.com",
     year: "2027",
     legal: {
-      lastUpdated: "18 Aralık 2026",
+      lastUpdated: "1 Ocak 2027",
       privacySections: [
         {
           title: "1. Genel Gizlilik Yaklaşımı",
@@ -62,7 +62,24 @@ window.NEXAPPS_DATA = {
         ],
         note:
           "Uygulamaya erişiminiz yoksa hesap silme talebinizi uygulama adı ve kayıtlı e-posta adresinizle birlikte destek e-postamıza iletebilirsiniz; talebiniz en geç 7 gün içinde sonuçlandırılır."
-      }
+      },
+      csaeSections: [
+        {
+          title: "1. Sıfır Tolerans Politikası (CSAE / CSAM)",
+          body:
+            "NexApps çatısı altındaki tüm uygulamalarda Çocuk Cinsel İstismarı ve Sömürüsüne (CSAE) ile Çocuk Cinsel İstismarı Materyallerine (CSAM) karşı kesin sıfır tolerans politikası uygulanır. 18 yaşından küçük bireyleri içeren her türlü cinsel istismar, sömürü, taciz, kandırma (grooming) veya bu tür içeriklerin paylaşılması, talep edilmesi ve yönlendirilmesi kesinlikle yasaktır."
+        },
+        {
+          title: "2. Uygulama İçi Bildirim ve Engelleme",
+          body:
+            "Kullanıcılar şüpheli veya kural dışı gördükleri her gönderiyi, videoyu, hikâyeyi, yorumu veya hesabı doğrudan uygulama içindeki 'Şikâyet Et' seçeneğiyle bildirebilir ve ilgili kullanıcıyı tek dokunuşla engelleyebilir."
+        },
+        {
+          title: "3. İnceleme, İçerik Kaldırma ve Yasal Bildirim Prosedürü",
+          body:
+            "Uygulama içi şikâyet veya e-posta yoluyla ulaşan çocuk güvenliği bildirimleri en yüksek öncelikle manuel olarak incelenir. İhlal tespit edilen içerikler sistemden ve depolama alanlarından derhal kaldırılır, ihlali gerçekleştiren hesap kalıcı olarak kapatılır ve yürürlükteki mevzuat gereğince ilgili kayıtlar muhafaza edilerek yetkili kolluk ve bildirim mercilerine (Emniyet Genel Müdürlüğü Siber Suçlarla Mücadele, BTK İhbar Web ve uluslararası süreçlerde NCMEC) resmi bildirim yapılır."
+        }
+      ]
     }
   },
 
@@ -84,7 +101,8 @@ window.NEXAPPS_DATA = {
       bannerUrl: "assets/screenshots/aura-07-kapak-banner.jpg",
       accentGradient: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)",
       // Resmi GitHub Releases en güncel (latest) doğrudan APK indirme bağlantısı:
-      downloadUrl: "https://github.com/suleymanunsal706-del/nexapps/releases/latest/download/AURA.apk",
+      downloadUrl:
+        "https://github.com/suleymanunsal706-del/nexapps/releases/latest/download/AURA.apk",
       // Mağaza onayları geldikçe linkleri buraya ekle (boş olanlar otomatik gizlenir):
       stores: {
         samsung: "",
@@ -154,7 +172,7 @@ window.NEXAPPS_DATA = {
         }
       ],
       legal: {
-        lastUpdated: "18 Aralık 2026",
+        lastUpdated: "1 Ocak 2027",
         privacySections: [
           {
             title: "1. Toplanan Bilgiler",
@@ -215,48 +233,25 @@ window.NEXAPPS_DATA = {
           ],
           note:
             "Uygulamaya erişiminiz yoksa hesap silme talebinizi kayıtlı e-posta adresinizden destek e-postamıza iletebilirsiniz; talebiniz en geç 7 gün içinde işleme alınır."
-        }
+        },
+        csaeSections: [
+          {
+            title: "1. Sıfır Tolerans Politikası (CSAE / CSAM)",
+            body:
+              "AURA platformunda Çocuk Cinsel İstismarı ve Sömürüsüne (CSAE) ile Çocuk Cinsel İstismarı Materyallerine (CSAM) karşı kesin sıfır tolerans politikası uygulanır. 18 yaşından küçük bireyleri içeren her türlü cinsel istismar, sömürü, taciz, kandırma (grooming) veya bu tür içeriklerin paylaşılması, talep edilmesi ve yönlendirilmesi kesinlikle yasaktır."
+          },
+          {
+            title: "2. Uygulama İçi Bildirim ve Engelleme",
+            body:
+              "Kullanıcılar şüpheli veya kural dışı gördükleri her gönderiyi, videoyu, hikâyeyi, yorumu veya hesabı doğrudan uygulama içindeki 'Şikâyet Et' seçeneğiyle bildirebilir ve ilgili kullanıcıyı tek dokunuşla engelleyebilir."
+          },
+          {
+            title: "3. İnceleme, İçerik Kaldırma ve Yasal Bildirim Prosedürü",
+            body:
+              "Uygulama içi şikâyet veya e-posta yoluyla ulaşan çocuk güvenliği bildirimleri en yüksek öncelikle manuel olarak incelenir. İhlal tespit edilen içerikler sistemden ve depolama alanlarından derhal kaldırılır, ihlali gerçekleştiren hesap kalıcı olarak kapatılır ve yürürlükteki mevzuat gereğince ilgili kayıtlar muhafaza edilerek yetkili kolluk ve bildirim mercilerine (Emniyet Genel Müdürlüğü Siber Suçlarla Mücadele, BTK İhbar Web ve uluslararası süreçlerde NCMEC) resmi bildirim yapılır."
+          }
+        ]
       }
     }
-
-    /* ============================================================
-    // YENİ UYGULAMA EKLEME ŞABLONU (Virgül koyup aşağıyı açabilirsin)
-    // ============================================================
-    ,
-    {
-      id: "yeni-uygulama",
-      name: "Yeni Uygulama Adı",
-      shortTagline: "Kısa tek satırlık açıklama",
-      category: "Araçlar",
-      featured: false,
-      badge: "Yeni",
-      version: "1.0.0",
-      buildNumber: 1,
-      size: "24 MB",
-      minAndroid: "Android 7.0+",
-      packageName: "com.nexapps.yeniuygulama",
-      updatedAt: "Ocak 2027",
-      iconUrl: "",
-      bannerUrl: "",
-      accentGradient: "linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%)",
-      downloadUrl: "https://github.com/KULLANICI/REPO/releases/download/v1.0.0/Uygulama.apk",
-      stores: { samsung: "", xiaomi: "", huawei: "", uptodown: "", apkpure: "", playStore: "" },
-      summary: "Kart üzerinde görünecek kısa tanıtım metni.",
-      description: "Detay sayfasında görünecek kapsamlı açıklama.",
-      features: ["Özellik 1", "Özellik 2", "Özellik 3"],
-      changelog: [{ version: "1.0.0", date: "Ocak 2027", notes: ["İlk sürüm yayınlandı."] }],
-      screenshots: [],
-      legal: {
-        lastUpdated: "Ocak 2027",
-        privacySections: [{ title: "1. Gizlilik", body: "Uygulama yalnızca temel işlevler için gerekli verileri işler." }],
-        termsSections: [{ title: "1. Kullanım Koşulları", body: "Uygulamayı yasalara uygun şekilde kullanmayı kabul edersiniz." }],
-        accountDeletion: {
-          intro: "Hesap ve veri silme talepleri için destek e-postamız üzerinden bize ulaşabilirsiniz.",
-          steps: ["Kayıtlı e-posta adresinizle destek ekibimize ulaşın."],
-          note: "Talepler en geç 7 gün içinde sonuçlandırılır."
-        }
-      }
-    }
-    */
   ]
 };
