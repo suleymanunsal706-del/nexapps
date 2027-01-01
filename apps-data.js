@@ -10,9 +10,9 @@ window.NEXAPPS_DATA = {
     description:
       "NexApps; günlük hayatı kolaylaştıran, sade tasarımlı ve yüksek performanslı mobil uygulamalar geliştiren bağımsız bir yazılım stüdyosudur. Tüm uygulamalarımızı buradan doğrudan ve güvenli şekilde indirebilirsiniz.",
     supportEmail: "destek@nexapps.app",
-    year: "2026",
+    year: "2027",
     legal: {
-      lastUpdated: "27 Aralık 2026",
+      lastUpdated: "18 Aralık 2026",
       privacySections: [
         {
           title: "1. Genel Gizlilik Yaklaşımı",
@@ -74,16 +74,16 @@ window.NEXAPPS_DATA = {
       category: "Sosyal Medya",
       featured: true,
       badge: "Yeni Sürüm",
-      version: "1.0.1",
-      buildNumber: 2,
-      size: "77.3 MB",
+      version: "1.2.0",
+      buildNumber: 4,
+      size: "66.6 MB",
       minAndroid: "Android 7.0+",
       packageName: "com.aura.social.aura_app",
-      updatedAt: "27 Aralık 2026",
+      updatedAt: "1 Ocak 2027",
       iconUrl: "assets/aura-icon.png",
       bannerUrl: "assets/screenshots/aura-07-kapak-banner.jpg",
-      accentGradient: "linear-gradient(135deg, #1D63ED 0%, #06B6D4 100%)",
-      // Resmi GitHub Releases en güncel otomatik APK indirme bağlantısı:
+      accentGradient: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)",
+      // Resmi GitHub Releases en güncel (latest) doğrudan APK indirme bağlantısı:
       downloadUrl: "https://github.com/suleymanunsal706-del/nexapps/releases/latest/download/AURA.apk",
       // Mağaza onayları geldikçe linkleri buraya ekle (boş olanlar otomatik gizlenir):
       stores: {
@@ -95,27 +95,26 @@ window.NEXAPPS_DATA = {
         playStore: ""
       },
       summary:
-        "Fotoğraflarını, kısa videolarını ve hikayelerini paylaş; arkadaşlarınla anlık mesajlaş, sesli not gönder, anketler oluştur ve kendi topluluğunu kur.",
+        "Fotoğraflarını, videolarını ve hikayelerini paylaş; arkadaşlarınla anlık mesajlaş, sesli not gönder, gündem anketlerine katıl ve şehrindeki akışı keşfet.",
       description:
-        "AURA; hız, gizlilik ve modern tasarımı bir araya getiren yeni nesil bir sosyal medya uygulamasıdır. Çoklu fotoğraf gönderileri, tam ekran Videolar akışı, yakın arkadaş hikayeleri, karşılıklı aktiflik durumu, sesli mesaj destekli anlık DM, küfür ve spam kalkanı ile gelişmiş gizlilik kontrolleri tek uygulamada.",
+        "AURA; hız, gizlilik ve modern tasarımı bir araya getiren yeni nesil bir sosyal medya uygulamasıdır. Çoklu fotoğraf gönderileri, tam ekran akıcı video akışı, Şehrim akışı, anonim soru kutusu, yakın arkadaş hikayeleri, sesli mesaj destekli anlık DM, şifreli çoklu hesap geçişi ve gelişmiş gizlilik kontrolleri tek uygulamada.",
       features: [
-        "Çoklu fotoğraf gönderileri, müzik, yorum düzenleme ve anket desteği",
-        "Tam ekran akıcı Videolar deneyimi",
-        "24 saatlik hikayeler, profil fotoğrafından hikaye açma ve Yakın Arkadaşlar listesi",
-        "Gönderi paylaşımlı anlık DM, sesli mesaj ve karşılıklı aktiflik durumu",
-        "Yerleşik küfür/spam kalkanı, gizli hesap, takip istekleri, engelleme ve şikayet koruması",
-        "Tek dokunuşla çoklu hesap geçişi ve canlı mavi Açık/Koyu tema"
+        "Çoklu fotoğraf gönderileri, müzik ve canlı gündem anketleri",
+        "Akıllı tek video oynatmalı ve sayfalamalı hızlı akış",
+        "Şehrim akışı, kronolojik Takip sekmesi ve Anonim Soru Kutusu",
+        "24 saatlik hikayeler ve Yakın Arkadaşlar listesi",
+        "Gönderi paylaşımlı anlık DM ve sesli mesaj",
+        "Donanım destekli şifreli çoklu hesap geçişi ve Açık/Koyu tema"
       ],
       changelog: [
         {
-          version: "1.0.1",
-          date: "27 Aralık 2026",
+          version: "1.2.0",
+          date: "1 Ocak 2027",
           notes: [
-            "Yeni canlı elektrik mavi & turkuaz AURA teması ve güncellenen üst bar ikonları.",
-            "Karşılıklı aktiflik durumu (çevrimiçi / son görülme) ve gizlilik ayarı eklendi.",
-            "Yorum düzenleme ve profil fotoğrafından doğrudan aktif hikaye açma özelliği eklendi.",
-            "Yerleşik Türkçe küfür/spam kalkanı ve uygulama içi otomatik güncelleme kontrolü eklendi.",
-            "Kısa video bölümü tamamen Videolar olarak yenilendi ve arayüz iyileştirmeleri yapıldı."
+            "Akışta tek video oynatma ve sayfalama ile daha hızlı, düşük veri tüketimli deneyim sağlandı.",
+            "Özel sohbet medyaları ve çoklu hesap oturumları için donanım destekli şifreli güvenlik eklendi.",
+            "Video ekranı alt bar düzeni, doğrulanmış rozet tutarlılığı ve çıkışta bildirim temizliği tamamlandı.",
+            "Şehrim akışı, kronolojik Takip akışı, canlı gündem anketleri ve Anonim Soru Kutusu iyileştirildi."
           ]
         },
         {
@@ -123,7 +122,7 @@ window.NEXAPPS_DATA = {
           date: "18 Aralık 2026",
           notes: [
             "AURA ilk kararlı sürümüyle yayında.",
-            "Gönderi, Videolar, Hikaye, Öne Çıkanlar ve Sesli Mesaj destekli DM eklendi.",
+            "Gönderi, Video, Hikaye, Öne Çıkanlar ve Sesli Mesaj destekli DM eklendi.",
             "Doğrulanmış hesap rozeti, gizli hesap ve moderasyon altyapısı tamamlandı."
           ]
         }
@@ -155,7 +154,7 @@ window.NEXAPPS_DATA = {
         }
       ],
       legal: {
-        lastUpdated: "27 Aralık 2026",
+        lastUpdated: "18 Aralık 2026",
         privacySections: [
           {
             title: "1. Toplanan Bilgiler",
